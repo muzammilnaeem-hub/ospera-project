@@ -1,0 +1,39 @@
+# ⚡ QUICK FIX - Admin Pending Requests Error
+
+## 🔴 Error
+```
+ClientException: Failed to fetch, uri=http://10.0.2.2:5000/api/admin/pending/suppliers
+```
+
+## ✅ ONE LINE FIX
+
+**Edit `frontend/.env` and change:**
+```
+API_BASE_URL=http://10.0.2.2:5000
+```
+**TO:**
+```
+API_BASE_URL=http://localhost:5000
+```
+
+## 🚀 Then Run
+
+```bash
+cd frontend
+flutter clean
+flutter pub get
+flutter run -d chrome --web-port=5001
+```
+
+## ✅ Done!
+
+- ✅ Admin can now view pending requests
+- ✅ Can approve/reject suppliers
+- ✅ Workflow complete
+
+---
+
+**Why?** Android emulator IP (`10.0.2.2`) doesn't work on Chrome web. Need `localhost:5000` for web.
+
+**File to edit:** `frontend/.env`  
+**What changed:** Updated all admin screens to use smart URL detection (web vs mobile).

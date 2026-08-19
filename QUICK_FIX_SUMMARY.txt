@@ -1,0 +1,55 @@
+# ⚡ QUICK FIX SUMMARY
+
+## 🎯 Problem
+**Error**: `failed to fetch pending supplier (401)` on admin pending requests screen
+
+## 🔍 Root Cause
+Token from 2FA verification was **never being saved** to SharedPreferences!
+
+After successful 2FA, the app had the token but didn't persist it. When navigating to admin screens, `getToken()` returned `null`.
+
+## ✅ Solution Applied
+
+### Changes Made:
+1. **two_fa_verification_screen.dart** - Added `SharedPreferences` import
+2. **two_fa_verification_screen.dart** - Added token storage after 2FA success:
+   ```dart
+   final prefs = await SharedPreferences.getInstance();
+   await prefs.setString('token', token);
+   await prefs.setString('role', role);
+   ```
+3. **two_fa_verification_screen.dart** - Fixed hardcoded `localhost` → use `getBaseUrl()`
+4. **admin_pending_requests.dart** - Added detailed error messages for debugging
+
+## 🚀 What to Do Now
+
+```bash
+# 1. Clean
+cd frontend
+flutter clean
+flutter pub get
+
+# 2. Start backend (new terminal)
+cd backend
+npm start
+
+# 3. Start app (another terminal)
+cd frontend
+flutter run -d chrome --web-port=5001
+
+# 4. Test: Login as admin@ospera.com / Admin@123
+# 5. Complete 2FA
+# 6. Click "Pending Requests" → Should work now! ✅
+```
+
+## ✅ Expected Results
+- ✅ Token appears in F12 Console: `✅ Token stored in SharedPreferences`
+- ✅ Admin can see pending requests without error
+- ✅ Can approve/reject suppliers
+- ✅ No 401 errors
+
+## 📋 Files Modified
+- frontend/lib/screens/two_fa_verification_screen.dart (token storage + URL fix)
+- frontend/lib/screens/admin_pending_requests.dart (better error messages)
+
+**That's it!** 🎉

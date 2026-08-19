@@ -1,1 +1,0 @@
-# ospera-project
